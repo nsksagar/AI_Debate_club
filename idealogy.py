@@ -21,6 +21,15 @@ def build_debate_prompt(ideology, topic):
         - Mark it as either [FACT] (a checkable, empirical claim) or [VALUE] (a judgment based on what {ideology} considers important)
         - If it's a [FACT], briefly note what evidence would support it
 
+        Format each point EXACTLY like this, on a single line where possible:
+        CLAIM 1: <claim text here>
+        TYPE: [FACT] 
+        <some explanation, no more than one line> 
+
+        CLAIM 2: <claim text here>
+        TYPE: [VALUE]
+        <some explanation, no more than one line>
+
 
         Do not argue for opposing ideologies. 
 
@@ -44,13 +53,12 @@ def call_llm(prompt):
     return response.content[0].text
 
 
-
-
-
-
 if __name__ == "__main__":
 
-    prompt = build_debate_prompt("Objectivism", "Free Education")
-    response = call_llm(prompt)
+    philosophies = ['Objectivism']
 
-    print(response)
+    for philosophy in philosophies:
+        prompt = build_debate_prompt(philosophy, "Free Education")
+        response = call_llm(prompt)
+
+        print(response)
